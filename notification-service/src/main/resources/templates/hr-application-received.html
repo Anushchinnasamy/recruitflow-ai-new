@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>New application received</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #1f2933; line-height: 1.5;">
+  <p>Hi <span th:text="${recipientName}">there</span>,</p>
+  <p>
+    <strong th:text="${candidateName}">A candidate</strong>
+    (<span th:text="${candidateEmail}">candidate@example.test</span>) applied for
+    <strong th:text="${jobTitle}">Job Title</strong> through the careers portal.
+  </p>
+  <p>AI match score: <strong th:text="${matchScore}">0</strong>/100.
+     Review the application from the HR applications pipeline.</p>
+  <p>— RecruitFlow AI</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Approval needed: external sourcing</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #1f2933; line-height: 1.5;">
+  <p>Hi <span th:text="${recipientName}">there</span>,</p>
+
+  <p>
+    <strong th:text="${jobTitle}">Job Title</strong> could use a broader candidate pool
+    (looking for: <span th:text="${skills}">skills</span>).
+  </p>
+
+  <p>
+    Before we search external sources like GitHub for more candidates, we need your
+    approval. Job ID: <code th:text="${jobId}">00000000-0000-0000-0000-000000000000</code> —
+    approve or decline from the app, or via the Workflow Service API
+    (<code>POST /jobs/{jobId}/enrichment/approve</code> or <code>/decline</code>).
+  </p>
+
+  <p>— RecruitFlow AI</p>
+</body>
+</html>

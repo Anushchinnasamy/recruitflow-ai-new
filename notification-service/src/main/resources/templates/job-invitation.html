@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>You're invited to apply</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #1f2933; line-height: 1.5;">
+  <p>Hi <span th:text="${candidateName}">Candidate</span>,</p>
+  <p>
+    Your profile is a strong match (<span th:text="${score}">0</span>% match) for
+    <strong th:text="${jobTitle}">Job Title</strong><span th:if="${company != null and !company.isEmpty()}">
+    at <strong th:text="${company}">Company</strong></span>, and we'd like to invite you to apply.
+  </p>
+  <blockquote th:if="${reasoning != null and !reasoning.isEmpty()}"
+              style="margin: 1em 0; padding: 0.75em 1em; background: #f4f6f8; border-left: 4px solid #7c8b9a;"
+              th:text="${reasoning}">Why you match.</blockquote>
+  <p>Sign in to RecruitFlow AI and open your invitations to view the role and apply.
+     This invitation expires on <span th:text="${expiresAt}">the expiry date</span>.</p>
+  <p>Thanks,<br />The RecruitFlow AI Team</p>
+</body>
+</html>

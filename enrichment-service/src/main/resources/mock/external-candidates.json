@@ -1,0 +1,274 @@
+[
+  {
+    "name": "Yuki Nair",
+    "email": "yuki.nair1@mocktalent.test",
+    "externalRef": "mock-001",
+    "structured": {
+      "skills": [
+        "Data Engineering",
+        "Go",
+        "GCP",
+        "Spring Boot"
+      ],
+      "years_exp": 11.6,
+      "seniority": "STAFF",
+      "location": "Berlin, Germany",
+      "current_role": "ML Engineer"
+    }
+  },
+  {
+    "name": "Fatima Novak",
+    "email": "fatima.novak2@mocktalent.test",
+    "externalRef": "mock-002",
+    "structured": {
+      "skills": [
+        "Python",
+        "Data Engineering",
+        "Kafka",
+        "Kotlin"
+      ],
+      "years_exp": 10.7,
+      "seniority": "STAFF",
+      "location": "Nairobi, Kenya",
+      "current_role": "Platform Engineer"
+    }
+  },
+  {
+    "name": "Ines Okafor",
+    "email": "ines.okafor3@mocktalent.test",
+    "externalRef": "mock-003",
+    "structured": {
+      "skills": [
+        "Kotlin",
+        "Vue.js",
+        "Data Engineering",
+        "Rust",
+        "Terraform"
+      ],
+      "years_exp": 1.2,
+      "seniority": "JUNIOR",
+      "location": "Dubai, UAE",
+      "current_role": "Data Engineer"
+    }
+  },
+  {
+    "name": "Sven Zhang",
+    "email": "sven.zhang4@mocktalent.test",
+    "externalRef": "mock-004",
+    "structured": {
+      "skills": [
+        "TypeScript",
+        "Go",
+        "Spring Boot",
+        "Elasticsearch",
+        "PostgreSQL",
+        "React"
+      ],
+      "years_exp": 13.9,
+      "seniority": "PRINCIPAL",
+      "location": "Warsaw, Poland",
+      "current_role": "Platform Engineer"
+    }
+  },
+  {
+    "name": "Sven Novak",
+    "email": "sven.novak5@mocktalent.test",
+    "externalRef": "mock-005",
+    "structured": {
+      "skills": [
+        "GraphQL",
+        "MongoDB",
+        "Data Engineering",
+        "Kafka"
+      ],
+      "years_exp": 12.4,
+      "seniority": "PRINCIPAL",
+      "location": "Warsaw, Poland",
+      "current_role": "Site Reliability Engineer"
+    }
+  },
+  {
+    "name": "Amara Iyer",
+    "email": "amara.iyer6@mocktalent.test",
+    "externalRef": "mock-006",
+    "structured": {
+      "skills": [
+        "Elasticsearch",
+        "CI/CD",
+        "Vue.js",
+        "Python"
+      ],
+      "years_exp": 6.2,
+      "seniority": "SENIOR",
+      "location": "Nairobi, Kenya",
+      "current_role": "Full Stack Developer"
+    }
+  },
+  {
+    "name": "Zara Volkov",
+    "email": "zara.volkov7@mocktalent.test",
+    "externalRef": "mock-007",
+    "structured": {
+      "skills": [
+        "Django",
+        "Python",
+        "Go",
+        "Machine Learning",
+        "Kafka"
+      ],
+      "years_exp": 7.9,
+      "seniority": "SENIOR",
+      "location": "Singapore",
+      "current_role": "DevOps Engineer"
+    }
+  },
+  {
+    "name": "Ravi Volkov",
+    "email": "ravi.volkov8@mocktalent.test",
+    "externalRef": "mock-008",
+    "structured": {
+      "skills": [
+        "Python",
+        "Data Engineering",
+        "Spring Boot",
+        "AWS",
+        "MongoDB",
+        "GCP"
+      ],
+      "years_exp": 9.2,
+      "seniority": "STAFF",
+      "location": "Nairobi, Kenya",
+      "current_role": "Site Reliability Engineer"
+    }
+  },
+  {
+    "name": "Lukas Novak",
+    "email": "lukas.novak9@mocktalent.test",
+    "externalRef": "mock-009",
+    "structured": {
+      "skills": [
+        "Python",
+        "Kotlin",
+        "Elasticsearch",
+        "Terraform",
+        "PostgreSQL",
+        "Spring Boot"
+      ],
+      "years_exp": 6.9,
+      "seniority": "SENIOR",
+      "location": "Amsterdam, Netherlands",
+      "current_role": "Full Stack Developer"
+    }
+  },
+  {
+    "name": "Freya Ali",
+    "email": "freya.ali10@mocktalent.test",
+    "externalRef": "mock-010",
+    "structured": {
+      "skills": [
+        "TypeScript",
+        "Django",
+        "Go",
+        "GraphQL",
+        "Kotlin"
+      ],
+      "years_exp": 1.9,
+      "seniority": "JUNIOR",
+      "location": "Tokyo, Japan",
+      "current_role": "Full Stack Developer"
+    }
+  },
+  {
+    "name": "Ravi Costa",
+    "email": "ravi.costa11@mocktalent.test",
+    "externalRef": "mock-011",
+    "structured": {
+      "skills": [
+        "Python",
+        "TypeScript",
+        "gRPC",
+        "Azure",
+        "Data Engineering"
+      ],
+      "years_exp": 10.6,
+      "seniority": "STAFF",
+      "location": "Sao Paulo, Brazil",
+      "current_role": "Data Engineer"
+    }
+  },
+  {
+    "name": "Kwame Lindqvist",
+    "email": "kwame.lindqvist12@mocktalent.test",
+    "externalRef": "mock-012",
+    "structured": {
+      "skills": [
+        "MongoDB",
+        "Azure",
+        "Vue.js",
+        "Rust",
+        "Python"
+      ],
+      "years_exp": 7.8,
+      "seniority": "SENIOR",
+      "location": "Singapore",
+      "current_role": "Data Engineer"
+    }
+  },
+  {
+    "name": "Ines Costa",
+    "email": "ines.costa13@mocktalent.test",
+    "externalRef": "mock-013",
+    "structured": {
+      "skills": [
+        "TypeScript",
+        "Kubernetes",
+        "Terraform",
+        "Java",
+        "Rust",
+        "Kafka"
+      ],
+      "years_exp": 1.0,
+      "seniority": "JUNIOR",
+      "location": "Remote",
+      "current_role": "DevOps Engineer"
+    }
+  },
+  {
+    "name": "Felix Okafor",
+    "email": "felix.okafor14@mocktalent.test",
+    "externalRef": "mock-014",
+    "structured": {
+      "skills": [
+        "Machine Learning",
+        "Django",
+        "PostgreSQL",
+        "MongoDB",
+        "Kotlin",
+        "gRPC"
+      ],
+      "years_exp": 8.8,
+      "seniority": "SENIOR",
+      "location": "Remote",
+      "current_role": "Cloud Architect"
+    }
+  },
+  {
+    "name": "Freya Bergstrom",
+    "email": "freya.bergstrom15@mocktalent.test",
+    "externalRef": "mock-015",
+    "structured": {
+      "skills": [
+        "Azure",
+        "Kotlin",
+        "React",
+        "Python",
+        "Elasticsearch",
+        "gRPC"
+      ],
+      "years_exp": 9.4,
+      "seniority": "STAFF",
+      "location": "Singapore",
+      "current_role": "Platform Engineer"
+    }
+  }
+]

@@ -1,0 +1,92 @@
+# Optional infra profile: real Kafka broker + Redis + Eureka load balancing.
+# NOT required for local run. Enable with SPRING_PROFILES_ACTIVE=infra and
+# Kafka (9092) / Redis (6379) running. See LOCAL_RUN.md.
+recruitflow:
+  events:
+    mode: kafka
+  cache:
+    mode: redis
+  discovery:
+    mode: eureka
+  vector:
+    mode: pgvector
+spring:
+  config:
+    import: optional:configserver:http://localhost:9888
+  cloud:
+    config:
+      enabled: true
+  kafka:
+    listener:
+      auto-startup: true
+  cloud:
+    gateway:
+      default-filters:
+        - name: RequestRateLimiter
+          args:
+            redis-rate-limiter.replenishRate: 20
+            redis-rate-limiter.burstCapacity: 40
+            key-resolver: "#{@ipKeyResolver}"
+      routes:
+        - id: matching-job-subresources
+          uri: lb://matching-service
+          predicates:
+            - Path=/jobs/*/matches,/jobs/*/exceptions,/jobs/*/awaiting-enrichment
+        - id: workflow-job-audit
+          uri: lb://workflow-service
+          predicates:
+            - Path=/jobs/*/audit
+        - id: workflow-enrichment-approval
+          uri: lb://workflow-service
+          predicates:
+            - Path=/jobs/*/enrichment/approve,/jobs/*/enrichment/decline
+        - id: candidate-job-invitations
+          uri: lb://candidate-service
+          predicates:
+            - Path=/jobs/*/invitations,/jobs/*/invitations/**
+        - id: job-service
+          uri: lb://job-service
+          predicates:
+            - Path=/jobs/**
+        - id: workflow-match-decisions
+          uri: lb://workflow-service
+          predicates:
+            - Path=/matches/*/approve,/matches/*/reject,/matches/*/request-info
+        - id: matching-match-lookup
+          uri: lb://matching-service
+          predicates:
+            - Path=/matches/*
+        - id: matching-search
+          uri: lb://matching-service
+          predicates:
+            - Path=/search,/backfill
+        - id: careers-public-jobs
+          uri: lb://job-service
+          predicates:
+            - Path=/careers/**
+        - id: candidate-portal
+          uri: lb://candidate-service
+          predicates:
+            - Path=/candidate/**,/applications/**
+        - id: candidate-service
+          uri: lb://candidate-service
+          predicates:
+            - Path=/candidates/**
+        - id: workflow-auth-users
+          uri: lb://workflow-service
+          predicates:
+            - Path=/auth/**,/users/**
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/notifications/**
+
+management:
+  tracing:
+    enabled: true
+  health:
+    kafka:
+      enabled: true
+    redis:
+      enabled: true
+

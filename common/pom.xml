@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.recruitflow</groupId>
+    <artifactId>recruitflow-ai</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>common</artifactId>
+  <packaging>jar</packaging>
+
+  <name>common</name>
+  <description>Shared event DTOs, correlation-id filter, and global exception handler used by every RecruitFlow AI service</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-autoconfigure</artifactId>
+    </dependency>
+    <!-- Phase 9d: distributed tracing. Actuator is what actually activates the tracing
+         autoconfiguration (Brave bridge + Zipkin reporter alone don't do anything without
+         it); every service picking these up transitively from `common` is the point -
+         one place enables tracing everywhere, matching "no config duplicated" from 9b. -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-actuator</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.micrometer</groupId>
+      <artifactId>micrometer-tracing-bridge-brave</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.zipkin.reporter2</groupId>
+      <artifactId>zipkin-reporter-brave</artifactId>
+    </dependency>
+    <!-- Phase 9e: core only (not resilience4j-spring-boot3's full annotation/AOP stack)
+         - GlobalExceptionHandler just needs CallNotPermittedException's class to map an
+         open circuit to 503 instead of a generic 500, for every service, even ones that
+         never call AI Service directly. Matching/Job Service add the full starter
+         themselves where the actual @CircuitBreaker/@Retry/@Bulkhead annotations live. -->
+    <dependency>
+      <groupId>io.github.resilience4j</groupId>
+      <artifactId>resilience4j-circuitbreaker</artifactId>
+      <version>${resilience4j.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-tx</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.data</groupId>
+      <artifactId>spring-data-commons</artifactId>
+      <!-- Just the Page/Pageable abstraction for the shared PagedResult DTO - not
+           spring-data-jpa, so services that don't use JPA (Enrichment, AI Service,
+           Gateway) don't get Hibernate pulled in transitively via `common`. -->
+    </dependency>
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-api</artifactId>
+      <version>0.12.6</version>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.security</groupId>
+      <artifactId>spring-security-core</artifactId>
+      <!-- ONLY spring-security-core (types like AccessDeniedException), never
+           spring-boot-starter-security itself: common is a transitive dependency of
+           every service, including ones that must stay unauthenticated (AI Service,
+           Matching, Candidate, Enrichment, Gateway). spring-boot-starter-security's
+           AUTOCONFIGURATION is what locks down all endpoints by default, and that
+           autoconfiguration needs spring-security-config's classes, not just
+           spring-security-core's - so this stays inert on any service that doesn't
+           separately add spring-boot-starter-security itself (Workflow, Job).
+           Needed here so GlobalExceptionHandler can map AccessDeniedException to 403 -
+           see the handler's comment for why that has to live at this MVC layer, not in
+           each service's SecurityConfig. -->
+    </dependency>
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-impl</artifactId>
+      <version>0.12.6</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-jackson</artifactId>
+      <version>0.12.6</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-jdbc</artifactId>
+      <!-- Local DB-outbox transport (common/outbox). No datasource is created from
+           this alone; services without one (AI, gateway) simply get no outbox beans. -->
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+</project>

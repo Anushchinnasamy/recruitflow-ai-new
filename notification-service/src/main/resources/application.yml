@@ -1,0 +1,122 @@
+server:
+  port: 9087
+
+spring:
+  application:
+    name: notification-service
+  profiles:
+    default: local
+  cloud:
+    config:
+      # Local mode is self-contained (this file); config-server still runs on
+      # 9888 serving config-repo/, but services don't block startup fetching it.
+      # Infra profile re-enables the import.
+      enabled: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    listener:
+      auto-startup: false
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: notification-service
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      auto-offset-reset: earliest
+      properties:
+        spring.json.trusted.packages: com.recruitflow.common.events
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:55432/recruitflow_local?sslmode=disable}
+    username: ${DB_USERNAME:recruitflow}
+    password: ${DB_PASSWORD:recruitflow}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      max-lifetime: 300000
+      keepalive-time: 30000
+      validation-timeout: 3000
+      connection-timeout: 10000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:2525}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+
+job-service:
+  base-url: http://localhost:9084
+candidate-service:
+  base-url: http://localhost:9082
+matching-service:
+  base-url: http://localhost:9083
+workflow-service:
+  base-url: http://localhost:9086
+
+notification:
+  # log = render + log + record LOGGED, no SMTP needed locally. smtp = real send.
+  mail:
+    mode: ${NOTIFICATION_MAIL_MODE:log}
+  from-address: ${NOTIFICATION_FROM:noreply@recruitflow.test}
+  max-attempts: 3
+  retry-backoff-ms: 1000
+
+# Local no-infra defaults: designed for Kafka/Redis, implemented locally with a
+# DB outbox + in-process async handlers and in-memory/Caffeine cache + rate
+# limiting. The live/local runtime does not use Kafka or Redis. Optional
+# `infra` profile (SPRING_PROFILES_ACTIVE=infra) switches those seams on.
+recruitflow:
+  events:
+    mode: local
+    poll-delay-ms: 1000
+  cache:
+    mode: local
+  discovery:
+    mode: local
+  vector:
+    mode: local
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:9761/eureka/
+    registry-fetch-interval-seconds: 5
+  instance:
+    hostname: localhost
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
+
+jwt:
+  secret: ${JWT_SECRET:recruitflow-ai-dev-only-secret-change-me-before-any-real-deployment}
+  expiration-minutes: 60
+
+management:
+  tracing:
+    enabled: false
+  health:
+    kafka:
+      enabled: false
+    redis:
+      enabled: false
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,info

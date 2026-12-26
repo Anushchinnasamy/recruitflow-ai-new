@@ -1,0 +1,22 @@
+# Maven
+target/
+*.jar.original
+
+# Runtime logs (each service writes its own at repo root when run natively)
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Real SMTP credentials for local dev - never commit these (see notification-service/smtp.env.local)
+*.env.local
+
+.env
+.local/
+logs/

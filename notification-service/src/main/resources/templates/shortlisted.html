@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>You've been shortlisted</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #1f2933; line-height: 1.5;">
+  <p>Hi <span th:text="${candidateName}">Candidate</span>,</p>
+
+  <p>
+    Good news — you've been shortlisted for the
+    <strong th:text="${jobTitle}">Job Title</strong> role. A member of our hiring
+    team will be in touch shortly with next steps.
+  </p>
+
+  <p>Thanks for your interest,<br />The RecruitFlow AI Team</p>
+</body>
+</html>

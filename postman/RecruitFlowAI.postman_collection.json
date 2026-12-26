@@ -1,0 +1,494 @@
+{
+  "info": {
+    "name": "RecruitFlow AI",
+    "description": "Full backend flow through the API Gateway (Phase 9c, port 9080). Import RecruitFlowAI.postman_environment.json alongside this collection and select it before running. Run 'Auth > Login' first - it stores the JWT in {{jwt}} for every other request. 'Matching > Get Matches for Job' self-polls (via setNextRequest) up to 20 times since ranking is async - run via newman with --delay-request 3000 so each poll actually waits. See README.md for run order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [ { "key": "token", "value": "{{jwt}}", "type": "string" } ]
+  },
+  "variable": [],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{gatewayUrl}}/auth/login", "host": ["{{gatewayUrl}}"], "path": ["auth", "login"] },
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}" }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('response has a token', () => pm.expect(body.token).to.be.a('string').and.not.empty);",
+                  "pm.environment.set('jwt', body.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register HR User (Admin only)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{gatewayUrl}}/auth/register", "host": ["{{gatewayUrl}}"], "path": ["auth", "register"] },
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Priya HR\",\n  \"email\": \"priya.hr@recruitflow.test\",\n  \"password\": \"ChangeMe123!\",\n  \"role\": \"HR\"\n}" }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201 or 409 (already registered)', () => pm.expect([201, 409]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Candidates",
+      "item": [
+        {
+          "name": "Seed Candidates",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{gatewayUrl}}/candidates/seed", "host": ["{{gatewayUrl}}"], "path": ["candidates", "seed"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('response has total count', () => pm.expect(body.total).to.be.a('number'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Candidates",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{gatewayUrl}}/candidates", "host": ["{{gatewayUrl}}"], "path": ["candidates"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('response is an array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Candidate",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{gatewayUrl}}/candidates", "host": ["{{gatewayUrl}}"], "path": ["candidates"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Test Candidate\",\n  \"email\": \"postman.test@example.test\",\n  \"source\": \"INTERNAL\",\n  \"externalRef\": \"postman-{{$timestamp}}\",\n  \"structured\": {\n    \"skills\": [\"Java\", \"Spring Boot\", \"Kafka\"],\n    \"years_exp\": 4,\n    \"seniority\": \"MID\",\n    \"location\": \"Bangalore\",\n    \"current_role\": \"Backend Engineer\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.test('response has an id', () => pm.expect(body.id).to.be.a('string'));",
+                  "pm.environment.set('candidateId', body.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Candidate",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{gatewayUrl}}/candidates/{{candidateId}}", "host": ["{{gatewayUrl}}"], "path": ["candidates", "{{candidateId}}"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('id matches requested candidateId', () => pm.expect(pm.response.json().id).to.eql(pm.environment.get('candidateId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Candidate",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{gatewayUrl}}/candidates/{{candidateId}}", "host": ["{{gatewayUrl}}"], "path": ["candidates", "{{candidateId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Test Candidate (Updated)\",\n  \"email\": \"postman.test@example.test\",\n  \"structured\": {\n    \"skills\": [\"Java\", \"Spring Boot\", \"Kafka\", \"Kubernetes\"],\n    \"years_exp\": 5,\n    \"seniority\": \"SENIOR\",\n    \"location\": \"Bangalore\",\n    \"current_role\": \"Senior Backend Engineer\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('name reflects the update', () => pm.expect(pm.response.json().name).to.include('Updated'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Candidate",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{gatewayUrl}}/candidates/{{candidateId}}", "host": ["{{gatewayUrl}}"], "path": ["candidates", "{{candidateId}}"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [ "pm.test('status is 204', () => pm.response.to.have.status(204));" ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "item": [
+        {
+          "name": "Create Job",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{gatewayUrl}}/jobs", "host": ["{{gatewayUrl}}"], "path": ["jobs"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rawJd\": \"Senior Java Backend Engineer with 5+ years experience in Spring Boot, Kafka, and PostgreSQL. Location: Bangalore.\",\n  \"candidateThreshold\": 5\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 202 Accepted', () => pm.response.to.have.status(202));",
+                  "const body = pm.response.json();",
+                  "pm.test('job saved as PROCESSING with structured JD', () => {",
+                  "  pm.expect(body.status).to.eql('PROCESSING');",
+                  "  pm.expect(body.structured).to.be.an('object');",
+                  "});",
+                  "pm.environment.set('jobId', body.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Job",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{gatewayUrl}}/jobs/{{jobId}}", "host": ["{{gatewayUrl}}"], "path": ["jobs", "{{jobId}}"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('id matches requested jobId', () => pm.expect(pm.response.json().id).to.eql(pm.environment.get('jobId')));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Matching",
+      "item": [
+        {
+          "name": "Semantic Search",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{gatewayUrl}}/search", "host": ["{{gatewayUrl}}"], "path": ["search"] },
+            "body": { "mode": "raw", "raw": "{\n  \"jdText\": \"JVM engineer with distributed systems experience\",\n  \"topK\": 5\n}" }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('response is an array of matches', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Backfill Vectors",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{gatewayUrl}}/backfill", "host": ["{{gatewayUrl}}"], "path": ["backfill"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": { "type": "text/javascript", "exec": [ "pm.test('status is 200', () => pm.response.to.have.status(200));" ] }
+            }
+          ]
+        },
+        {
+          "name": "Get Matches for Job",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{gatewayUrl}}/jobs/{{jobId}}/matches", "host": ["{{gatewayUrl}}"], "path": ["jobs", "{{jobId}}", "matches"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('response is a paged result', () => pm.expect(body.content).to.be.an('array'));",
+                  "// Ranking is async (job.created -> Kafka -> Matching Service -> AI Service per",
+                  "// candidate) - ~seconds to a couple minutes depending on machine/model speed.",
+                  "// Self-poll up to 20 times (run via newman with --delay-request 3000 so each",
+                  "// retry actually waits) instead of asserting matches exist immediately.",
+                  "if (body.content.length > 0) {",
+                  "  pm.environment.set('matchId', body.content[0].id);",
+                  "  pm.environment.set('matchPollAttempts', '0');",
+                  "} else {",
+                  "  const attempts = parseInt(pm.environment.get('matchPollAttempts') || '0', 10);",
+                  "  if (attempts < 20) {",
+                  "    pm.environment.set('matchPollAttempts', String(attempts + 1));",
+                  "    pm.execution.setNextRequest('Get Matches for Job');",
+                  "  } else {",
+                  "    pm.environment.set('matchPollAttempts', '0');",
+                  "    console.warn('No matches after 20 polls - ranking still in progress; Workflow requests below will 404.');",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Exceptions for Job",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{gatewayUrl}}/jobs/{{jobId}}/exceptions", "host": ["{{gatewayUrl}}"], "path": ["jobs", "{{jobId}}", "exceptions"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('response is a paged result', () => pm.expect(pm.response.json().content).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Match by Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{gatewayUrl}}/matches/{{matchId}}", "host": ["{{gatewayUrl}}"], "path": ["matches", "{{matchId}}"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('id matches requested matchId', () => pm.expect(pm.response.json().id).to.eql(pm.environment.get('matchId')));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Workflow",
+      "item": [
+        {
+          "name": "Approve Match",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{gatewayUrl}}/matches/{{matchId}}/approve", "host": ["{{gatewayUrl}}"], "path": ["matches", "{{matchId}}", "approve"] },
+            "body": { "mode": "raw", "raw": "{}" }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('decision is APPROVED', () => pm.expect(pm.response.json().decision).to.eql('APPROVED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject Match",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{gatewayUrl}}/matches/{{matchId}}/reject", "host": ["{{gatewayUrl}}"], "path": ["matches", "{{matchId}}", "reject"] },
+            "body": { "mode": "raw", "raw": "{\n  \"hrNotes\": \"Not a fit for this role's seniority level.\"\n}" }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200 or 409 (already decided)', () => pm.expect([200, 409]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Request Info",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{gatewayUrl}}/matches/{{matchId}}/request-info", "host": ["{{gatewayUrl}}"], "path": ["matches", "{{matchId}}", "request-info"] },
+            "body": { "mode": "raw", "raw": "{\n  \"hrNotes\": \"Please clarify candidate's notice period.\"\n}" }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200 or 409 (already decided)', () => pm.expect([200, 409]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Job Audit Trail",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{gatewayUrl}}/jobs/{{jobId}}/audit", "host": ["{{gatewayUrl}}"], "path": ["jobs", "{{jobId}}", "audit"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('response is a paged result', () => pm.expect(pm.response.json().content).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{gatewayUrl}}/notifications", "host": ["{{gatewayUrl}}"], "path": ["notifications"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('response is a paged result', () => pm.expect(pm.response.json().content).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Notifications for Job",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gatewayUrl}}/notifications?jobId={{jobId}}",
+              "host": ["{{gatewayUrl}}"], "path": ["notifications"],
+              "query": [ { "key": "jobId", "value": "{{jobId}}" } ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('every notification belongs to this job', () => {",
+                  "  body.content.forEach(n => pm.expect(n.relatedJobId).to.eql(pm.environment.get('jobId')));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

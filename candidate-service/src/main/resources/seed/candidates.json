@@ -1,0 +1,968 @@
+[
+  {
+    "name": "Wei Reddy",
+    "email": "wei.reddy1@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-001",
+    "structured": {
+      "skills": [
+        "React",
+        "AWS",
+        "Docker",
+        "Angular",
+        "Elasticsearch"
+      ],
+      "years_exp": 1.5,
+      "seniority": "JUNIOR",
+      "location": "Chennai, India",
+      "current_role": "Platform Engineer"
+    }
+  },
+  {
+    "name": "Deepa Iyer",
+    "email": "deepa.iyer2@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-002",
+    "structured": {
+      "skills": [
+        "SQL",
+        "Linux",
+        "Spring Boot",
+        "RabbitMQ",
+        "Django"
+      ],
+      "years_exp": 0.2,
+      "seniority": "JUNIOR",
+      "location": "London, UK",
+      "current_role": "Cloud Architect"
+    }
+  },
+  {
+    "name": "Marco Brown",
+    "email": "marco.brown3@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-003",
+    "structured": {
+      "skills": [
+        "Java",
+        "GCP",
+        "PyTorch",
+        "GraphQL",
+        "Go",
+        "Azure"
+      ],
+      "years_exp": 9.9,
+      "seniority": "STAFF",
+      "location": "Pune, India",
+      "current_role": "Tech Lead"
+    }
+  },
+  {
+    "name": "Nisha Reddy",
+    "email": "nisha.reddy4@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-004",
+    "structured": {
+      "skills": [
+        "Terraform",
+        "Linux",
+        "Node.js",
+        "Spring Cloud",
+        "Data Engineering",
+        "Elasticsearch"
+      ],
+      "years_exp": 0.8,
+      "seniority": "JUNIOR",
+      "location": "Chennai, India",
+      "current_role": "Site Reliability Engineer"
+    }
+  },
+  {
+    "name": "Sneha Brown",
+    "email": "sneha.brown5@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-005",
+    "structured": {
+      "skills": [
+        "gRPC",
+        "Django",
+        "PostgreSQL",
+        "Spring Cloud",
+        "React",
+        "Rust"
+      ],
+      "years_exp": 8.3,
+      "seniority": "SENIOR",
+      "location": "Chennai, India",
+      "current_role": "Staff Engineer"
+    }
+  },
+  {
+    "name": "Arjun Muller",
+    "email": "arjun.muller6@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-006",
+    "structured": {
+      "skills": [
+        "GCP",
+        "CI/CD",
+        "Terraform",
+        "FastAPI",
+        "Go",
+        "PostgreSQL"
+      ],
+      "years_exp": 6.8,
+      "seniority": "SENIOR",
+      "location": "Austin, USA",
+      "current_role": "Cloud Architect"
+    }
+  },
+  {
+    "name": "Karthik Brown",
+    "email": "karthik.brown7@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-007",
+    "structured": {
+      "skills": [
+        "Go",
+        "C#",
+        "RabbitMQ",
+        "React",
+        "REST APIs",
+        "Kafka",
+        "Vue.js"
+      ],
+      "years_exp": 2.5,
+      "seniority": "MID",
+      "location": "Toronto, Canada",
+      "current_role": "Backend Engineer"
+    }
+  },
+  {
+    "name": "Amit Muller",
+    "email": "amit.muller8@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-008",
+    "structured": {
+      "skills": [
+        "FastAPI",
+        ".NET",
+        "Airflow",
+        "Machine Learning",
+        "Data Engineering",
+        "Azure"
+      ],
+      "years_exp": 5.3,
+      "seniority": "SENIOR",
+      "location": "Mumbai, India",
+      "current_role": "Senior Software Engineer"
+    }
+  },
+  {
+    "name": "Pooja Malhotra",
+    "email": "pooja.malhotra9@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-009",
+    "structured": {
+      "skills": [
+        "System Design",
+        "Machine Learning",
+        "CI/CD",
+        "React",
+        "AWS",
+        "SQL",
+        "Airflow"
+      ],
+      "years_exp": 15.2,
+      "seniority": "PRINCIPAL",
+      "location": "Chennai, India",
+      "current_role": "Tech Lead"
+    }
+  },
+  {
+    "name": "Ananya Bhat",
+    "email": "ananya.bhat10@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-010",
+    "structured": {
+      "skills": [
+        "Angular",
+        "PyTorch",
+        "Linux",
+        "PostgreSQL",
+        "Jenkins"
+      ],
+      "years_exp": 0.3,
+      "seniority": "JUNIOR",
+      "location": "Remote",
+      "current_role": "Platform Engineer"
+    }
+  },
+  {
+    "name": "Swati Johnson",
+    "email": "swati.johnson11@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-011",
+    "structured": {
+      "skills": [
+        "Angular",
+        "Kubernetes",
+        "Elasticsearch",
+        "Go"
+      ],
+      "years_exp": 8.9,
+      "seniority": "SENIOR",
+      "location": "Berlin, Germany",
+      "current_role": "Cloud Architect"
+    }
+  },
+  {
+    "name": "Manoj Rossi",
+    "email": "manoj.rossi12@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-012",
+    "structured": {
+      "skills": [
+        "SQL",
+        "Python",
+        "Angular",
+        "Docker",
+        "Microservices",
+        ".NET"
+      ],
+      "years_exp": 3.4,
+      "seniority": "MID",
+      "location": "Austin, USA",
+      "current_role": "Staff Engineer"
+    }
+  },
+  {
+    "name": "Meera Kim",
+    "email": "meera.kim13@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-013",
+    "structured": {
+      "skills": [
+        "Linux",
+        "REST APIs",
+        "Airflow",
+        "Spring Boot"
+      ],
+      "years_exp": 3.6,
+      "seniority": "MID",
+      "location": "Chennai, India",
+      "current_role": "DevOps Engineer"
+    }
+  },
+  {
+    "name": "Shreya Rao",
+    "email": "shreya.rao14@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-014",
+    "structured": {
+      "skills": [
+        "Redis",
+        "Airflow",
+        "PostgreSQL",
+        "Elasticsearch"
+      ],
+      "years_exp": 0.5,
+      "seniority": "JUNIOR",
+      "location": "Berlin, Germany",
+      "current_role": "Senior Software Engineer"
+    }
+  },
+  {
+    "name": "Ishaan Desai",
+    "email": "ishaan.desai15@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-015",
+    "structured": {
+      "skills": [
+        "Node.js",
+        "MongoDB",
+        "Linux",
+        "PyTorch",
+        "FastAPI"
+      ],
+      "years_exp": 12.8,
+      "seniority": "STAFF",
+      "location": "Singapore",
+      "current_role": "ML Engineer"
+    }
+  },
+  {
+    "name": "Noah Malhotra",
+    "email": "noah.malhotra16@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-016",
+    "structured": {
+      "skills": [
+        "Vue.js",
+        ".NET",
+        "CI/CD",
+        "NLP",
+        "MongoDB",
+        "C#",
+        "Kubernetes"
+      ],
+      "years_exp": 4.1,
+      "seniority": "MID",
+      "location": "Pune, India",
+      "current_role": "Staff Engineer"
+    }
+  },
+  {
+    "name": "Vikram Chen",
+    "email": "vikram.chen17@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-017",
+    "structured": {
+      "skills": [
+        "System Design",
+        "React",
+        "Java",
+        "PostgreSQL",
+        "C#"
+      ],
+      "years_exp": 1.2,
+      "seniority": "JUNIOR",
+      "location": "Bangalore, India",
+      "current_role": "Staff Engineer"
+    }
+  },
+  {
+    "name": "Vikram Agarwal",
+    "email": "vikram.agarwal18@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-018",
+    "structured": {
+      "skills": [
+        "SQL",
+        "TypeScript",
+        "Go",
+        "Vue.js"
+      ],
+      "years_exp": 1.7,
+      "seniority": "JUNIOR",
+      "location": "San Francisco, USA",
+      "current_role": "Staff Engineer"
+    }
+  },
+  {
+    "name": "David Patel",
+    "email": "david.patel19@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-019",
+    "structured": {
+      "skills": [
+        "Spark",
+        "TensorFlow",
+        "Django",
+        "Docker",
+        "Vue.js"
+      ],
+      "years_exp": 15.5,
+      "seniority": "PRINCIPAL",
+      "location": "Remote",
+      "current_role": "DevOps Engineer"
+    }
+  },
+  {
+    "name": "Deepa Rossi",
+    "email": "deepa.rossi20@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-020",
+    "structured": {
+      "skills": [
+        "Angular",
+        ".NET",
+        "Docker",
+        "Kafka"
+      ],
+      "years_exp": 12.5,
+      "seniority": "STAFF",
+      "location": "Remote",
+      "current_role": "Engineering Manager"
+    }
+  },
+  {
+    "name": "Nisha Chatterjee",
+    "email": "nisha.chatterjee21@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-021",
+    "structured": {
+      "skills": [
+        "Elasticsearch",
+        "NLP",
+        "AWS",
+        "PyTorch",
+        "Python"
+      ],
+      "years_exp": 0.5,
+      "seniority": "JUNIOR",
+      "location": "Mumbai, India",
+      "current_role": "Data Engineer"
+    }
+  },
+  {
+    "name": "Pooja Bhat",
+    "email": "pooja.bhat22@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-022",
+    "structured": {
+      "skills": [
+        "Kafka",
+        ".NET",
+        "Elasticsearch",
+        "Java"
+      ],
+      "years_exp": 0.9,
+      "seniority": "JUNIOR",
+      "location": "Chennai, India",
+      "current_role": "Tech Lead"
+    }
+  },
+  {
+    "name": "Pooja Gupta",
+    "email": "pooja.gupta23@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-023",
+    "structured": {
+      "skills": [
+        "Machine Learning",
+        "Kafka",
+        "GCP",
+        "Jenkins",
+        "Java"
+      ],
+      "years_exp": 10.9,
+      "seniority": "STAFF",
+      "location": "Remote",
+      "current_role": "Full Stack Developer"
+    }
+  },
+  {
+    "name": "Swati Kapoor",
+    "email": "swati.kapoor24@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-024",
+    "structured": {
+      "skills": [
+        "Azure",
+        "Django",
+        "Rust",
+        "FastAPI",
+        "Kafka",
+        "System Design",
+        "Elasticsearch"
+      ],
+      "years_exp": 11.8,
+      "seniority": "STAFF",
+      "location": "Bangalore, India",
+      "current_role": "Engineering Manager"
+    }
+  },
+  {
+    "name": "Amit Iyer",
+    "email": "amit.iyer25@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-025",
+    "structured": {
+      "skills": [
+        "Kafka",
+        "SQL",
+        "Redis",
+        "Python",
+        "PostgreSQL"
+      ],
+      "years_exp": 1.2,
+      "seniority": "JUNIOR",
+      "location": "Austin, USA",
+      "current_role": "Software Engineer"
+    }
+  },
+  {
+    "name": "Elena Bhat",
+    "email": "elena.bhat26@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-026",
+    "structured": {
+      "skills": [
+        "System Design",
+        "Linux",
+        "Spring Cloud",
+        "C++",
+        "Redis"
+      ],
+      "years_exp": 3.2,
+      "seniority": "MID",
+      "location": "Remote",
+      "current_role": "Cloud Architect"
+    }
+  },
+  {
+    "name": "Amanda Wilson",
+    "email": "amanda.wilson27@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-027",
+    "structured": {
+      "skills": [
+        "FastAPI",
+        "Vue.js",
+        "REST APIs",
+        "TypeScript",
+        "Node.js",
+        "Machine Learning"
+      ],
+      "years_exp": 13.9,
+      "seniority": "PRINCIPAL",
+      "location": "Hyderabad, India",
+      "current_role": "Cloud Architect"
+    }
+  },
+  {
+    "name": "Yuki Kapoor",
+    "email": "yuki.kapoor28@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-028",
+    "structured": {
+      "skills": [
+        "Java",
+        "Data Engineering",
+        "C++",
+        "gRPC"
+      ],
+      "years_exp": 10.3,
+      "seniority": "STAFF",
+      "location": "Chennai, India",
+      "current_role": "Software Engineer"
+    }
+  },
+  {
+    "name": "David Menon",
+    "email": "david.menon29@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-029",
+    "structured": {
+      "skills": [
+        "PostgreSQL",
+        "TypeScript",
+        "CI/CD",
+        "Rust",
+        "GCP",
+        "NLP"
+      ],
+      "years_exp": 13.6,
+      "seniority": "PRINCIPAL",
+      "location": "Toronto, Canada",
+      "current_role": "ML Engineer"
+    }
+  },
+  {
+    "name": "Sofia Kapoor",
+    "email": "sofia.kapoor30@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-030",
+    "structured": {
+      "skills": [
+        "Vue.js",
+        "RabbitMQ",
+        "Microservices",
+        "Docker"
+      ],
+      "years_exp": 17.9,
+      "seniority": "PRINCIPAL",
+      "location": "Singapore",
+      "current_role": "Senior Software Engineer"
+    }
+  },
+  {
+    "name": "Sanjay Reddy",
+    "email": "sanjay.reddy31@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-031",
+    "structured": {
+      "skills": [
+        "Go",
+        "Rust",
+        "Linux",
+        "FastAPI",
+        "GraphQL"
+      ],
+      "years_exp": 1.5,
+      "seniority": "JUNIOR",
+      "location": "Pune, India",
+      "current_role": "Cloud Architect"
+    }
+  },
+  {
+    "name": "Wei Bhat",
+    "email": "wei.bhat32@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-032",
+    "structured": {
+      "skills": [
+        "Kafka",
+        "Redis",
+        "C#",
+        "PyTorch",
+        "Go",
+        "Spring Cloud"
+      ],
+      "years_exp": 7.0,
+      "seniority": "SENIOR",
+      "location": "Bangalore, India",
+      "current_role": "DevOps Engineer"
+    }
+  },
+  {
+    "name": "Ava Patel",
+    "email": "ava.patel33@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-033",
+    "structured": {
+      "skills": [
+        "RabbitMQ",
+        "PyTorch",
+        "Angular",
+        "Java",
+        "Kubernetes",
+        "PostgreSQL",
+        "Azure"
+      ],
+      "years_exp": 5.6,
+      "seniority": "SENIOR",
+      "location": "New York, USA",
+      "current_role": "Backend Engineer"
+    }
+  },
+  {
+    "name": "Tanya Wilson",
+    "email": "tanya.wilson34@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-034",
+    "structured": {
+      "skills": [
+        "Spring Cloud",
+        "Microservices",
+        "CI/CD",
+        "Terraform",
+        "FastAPI"
+      ],
+      "years_exp": 12.9,
+      "seniority": "PRINCIPAL",
+      "location": "Seattle, USA",
+      "current_role": "Staff Engineer"
+    }
+  },
+  {
+    "name": "Hans Reddy",
+    "email": "hans.reddy35@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-035",
+    "structured": {
+      "skills": [
+        "C++",
+        "Azure",
+        "TypeScript",
+        "GCP",
+        "Python",
+        "TensorFlow",
+        "Spring Boot"
+      ],
+      "years_exp": 8.1,
+      "seniority": "SENIOR",
+      "location": "Hyderabad, India",
+      "current_role": "Engineering Manager"
+    }
+  },
+  {
+    "name": "Rajesh Chatterjee",
+    "email": "rajesh.chatterjee36@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-036",
+    "structured": {
+      "skills": [
+        "Jenkins",
+        "Spring Cloud",
+        "Spark",
+        "React"
+      ],
+      "years_exp": 2.8,
+      "seniority": "MID",
+      "location": "Pune, India",
+      "current_role": "Data Engineer"
+    }
+  },
+  {
+    "name": "Vivek Kapoor",
+    "email": "vivek.kapoor37@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-037",
+    "structured": {
+      "skills": [
+        "Machine Learning",
+        "GraphQL",
+        "Go",
+        "PostgreSQL",
+        "Terraform"
+      ],
+      "years_exp": 2.7,
+      "seniority": "MID",
+      "location": "Seattle, USA",
+      "current_role": "ML Engineer"
+    }
+  },
+  {
+    "name": "Anjali Desai",
+    "email": "anjali.desai38@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-038",
+    "structured": {
+      "skills": [
+        "Kubernetes",
+        "Node.js",
+        "Python",
+        "System Design"
+      ],
+      "years_exp": 14.0,
+      "seniority": "PRINCIPAL",
+      "location": "Mumbai, India",
+      "current_role": "Backend Engineer"
+    }
+  },
+  {
+    "name": "Arjun Anderson",
+    "email": "arjun.anderson39@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-039",
+    "structured": {
+      "skills": [
+        "PyTorch",
+        "Linux",
+        "SQL",
+        "Kubernetes",
+        "Jenkins",
+        "gRPC"
+      ],
+      "years_exp": 10.4,
+      "seniority": "STAFF",
+      "location": "Pune, India",
+      "current_role": "Full Stack Developer"
+    }
+  },
+  {
+    "name": "Rohan Joshi",
+    "email": "rohan.joshi40@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-040",
+    "structured": {
+      "skills": [
+        "CI/CD",
+        "PyTorch",
+        "PostgreSQL",
+        "Vue.js",
+        "GraphQL"
+      ],
+      "years_exp": 9.0,
+      "seniority": "STAFF",
+      "location": "Austin, USA",
+      "current_role": "DevOps Engineer"
+    }
+  },
+  {
+    "name": "Hans Bhat",
+    "email": "hans.bhat41@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-041",
+    "structured": {
+      "skills": [
+        "SQL",
+        "Microservices",
+        "TensorFlow",
+        "REST APIs",
+        "Machine Learning",
+        "Rust"
+      ],
+      "years_exp": 1.4,
+      "seniority": "JUNIOR",
+      "location": "New York, USA",
+      "current_role": "Senior Software Engineer"
+    }
+  },
+  {
+    "name": "Rahul Rossi",
+    "email": "rahul.rossi42@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-042",
+    "structured": {
+      "skills": [
+        "C++",
+        "gRPC",
+        "Microservices",
+        "Machine Learning",
+        "RabbitMQ"
+      ],
+      "years_exp": 11.7,
+      "seniority": "STAFF",
+      "location": "Toronto, Canada",
+      "current_role": "Backend Engineer"
+    }
+  },
+  {
+    "name": "Shreya Kapoor",
+    "email": "shreya.kapoor43@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-043",
+    "structured": {
+      "skills": [
+        "Data Engineering",
+        "NLP",
+        "Vue.js",
+        "FastAPI",
+        "SQL",
+        "Spark"
+      ],
+      "years_exp": 3.3,
+      "seniority": "MID",
+      "location": "Berlin, Germany",
+      "current_role": "Tech Lead"
+    }
+  },
+  {
+    "name": "Olivia Gupta",
+    "email": "olivia.gupta44@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-044",
+    "structured": {
+      "skills": [
+        "Redis",
+        "TypeScript",
+        "Microservices",
+        "React",
+        "Django",
+        "Azure"
+      ],
+      "years_exp": 0.6,
+      "seniority": "JUNIOR",
+      "location": "Bangalore, India",
+      "current_role": "Backend Engineer"
+    }
+  },
+  {
+    "name": "Pooja Smith",
+    "email": "pooja.smith45@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-045",
+    "structured": {
+      "skills": [
+        "Data Engineering",
+        "TensorFlow",
+        "C#",
+        "gRPC"
+      ],
+      "years_exp": 17.1,
+      "seniority": "PRINCIPAL",
+      "location": "Pune, India",
+      "current_role": "Engineering Manager"
+    }
+  },
+  {
+    "name": "Marco Muller",
+    "email": "marco.muller46@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-046",
+    "structured": {
+      "skills": [
+        ".NET",
+        "Java",
+        "Docker",
+        "PyTorch",
+        "React"
+      ],
+      "years_exp": 10.6,
+      "seniority": "STAFF",
+      "location": "Hyderabad, India",
+      "current_role": "Tech Lead"
+    }
+  },
+  {
+    "name": "Marco Johnson",
+    "email": "marco.johnson47@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-047",
+    "structured": {
+      "skills": [
+        "Kubernetes",
+        "Data Engineering",
+        "AWS",
+        "Vue.js",
+        "MongoDB"
+      ],
+      "years_exp": 9.2,
+      "seniority": "STAFF",
+      "location": "New York, USA",
+      "current_role": "Platform Engineer"
+    }
+  },
+  {
+    "name": "Amit Bose",
+    "email": "amit.bose48@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-048",
+    "structured": {
+      "skills": [
+        "RabbitMQ",
+        "NLP",
+        "GCP",
+        "Spark",
+        "Vue.js",
+        "Node.js",
+        "TypeScript"
+      ],
+      "years_exp": 11.5,
+      "seniority": "STAFF",
+      "location": "Toronto, Canada",
+      "current_role": "Cloud Architect"
+    }
+  },
+  {
+    "name": "Riya Bose",
+    "email": "riya.bose49@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-049",
+    "structured": {
+      "skills": [
+        "Go",
+        "NLP",
+        "PostgreSQL",
+        "Rust",
+        "TypeScript"
+      ],
+      "years_exp": 14.9,
+      "seniority": "PRINCIPAL",
+      "location": "Mumbai, India",
+      "current_role": "DevOps Engineer"
+    }
+  },
+  {
+    "name": "Amit Agarwal",
+    "email": "amit.agarwal50@example.test",
+    "source": "INTERNAL",
+    "externalRef": "seed-050",
+    "structured": {
+      "skills": [
+        "React",
+        "Jenkins",
+        "Azure",
+        "FastAPI",
+        "PostgreSQL"
+      ],
+      "years_exp": 12.5,
+      "seniority": "PRINCIPAL",
+      "location": "Remote",
+      "current_role": "Site Reliability Engineer"
+    }
+  }
+]

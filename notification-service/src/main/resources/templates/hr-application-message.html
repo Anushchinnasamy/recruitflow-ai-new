@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>New candidate message</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #1f2933; line-height: 1.5;">
+  <p>Hi <span th:text="${recipientName}">there</span>,</p>
+  <p>
+    <strong th:text="${candidateName}">A candidate</strong>
+    (<span th:text="${candidateEmail}">candidate@example.test</span>) sent a message on their
+    application for <strong th:text="${jobTitle}">Job Title</strong>:
+  </p>
+  <blockquote style="margin: 1em 0; padding: 0.75em 1em; background: #f4f6f8; border-left: 4px solid #7c8b9a;"
+              th:text="${messageBody}">Message goes here.</blockquote>
+  <p>Open the application in RecruitFlow AI to reply in the thread.</p>
+  <p>— RecruitFlow AI</p>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>We'd like more information</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #1f2933; line-height: 1.5;">
+  <p>Hi <span th:text="${candidateName}">Candidate</span>,</p>
+
+  <p>
+    Thanks for applying to the <strong th:text="${jobTitle}">Job Title</strong> role.
+    Before we can move forward, we'd like a bit more information from you:
+  </p>
+
+  <blockquote style="margin: 1em 0; padding: 0.75em 1em; background: #f4f6f8; border-left: 4px solid #7c8b9a;">
+    <span th:text="${hrNotes}">HR's note goes here.</span>
+  </blockquote>
+
+  <p>Please reply to this email at your earliest convenience.</p>
+
+  <p>Thanks,<br />The RecruitFlow AI Team</p>
+</body>
+</html>

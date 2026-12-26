@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: config-server
+  profiles:
+    # include (not just active) so SPRING_PROFILES_ACTIVE=local from
+    # start-local.sh does not switch off the native config-repo backend.
+    include: native
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          # Relative to the repo root (start-local.sh runs from there); override
+          # with CONFIG_REPO_PATH for any other launch directory / deployment.
+          search-locations: ${CONFIG_REPO_PATH:file:./config-repo,file:../config-repo}
+
+server:
+  port: 9888

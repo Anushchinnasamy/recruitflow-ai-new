@@ -1,0 +1,84 @@
+server:
+  port: 9081
+
+spring:
+  application:
+    name: ai-service
+  profiles:
+    default: local
+  cloud:
+    config:
+      # Local mode is self-contained (this file); config-server still runs on
+      # 9888 serving config-repo/, but services don't block startup fetching it.
+      # Infra profile re-enables the import.
+      enabled: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+ai:
+  provider: ${AI_PROVIDER:gemini}
+  embedding-cache:
+    ttl-hours: 720
+
+# Gemini primary. Key ONLY from GEMINI_API_KEY env var; no key -> deterministic
+# local fallback (JD/scoring/resume extraction + hashed embeddings).
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-2.0-flash}
+  embedding-model: ${GEMINI_EMBEDDING_MODEL:text-embedding-004}
+  base-url: https://generativelanguage.googleapis.com
+  read-timeout-ms: 30000
+
+# Optional provider: AI_PROVIDER=ollama
+ollama:
+  base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+  embedding-model: embeddinggemma
+  completion-model: qwen2.5:3b
+  connect-timeout-ms: 5000
+  read-timeout-ms: 60000
+
+# Local no-infra defaults: designed for Kafka/Redis, implemented locally with a
+# DB outbox + in-process async handlers and in-memory/Caffeine cache + rate
+# limiting. The live/local runtime does not use Kafka or Redis. Optional
+# `infra` profile (SPRING_PROFILES_ACTIVE=infra) switches those seams on.
+recruitflow:
+  events:
+    mode: local
+    poll-delay-ms: 1000
+  cache:
+    mode: local
+  discovery:
+    mode: local
+  vector:
+    mode: local
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:9761/eureka/
+    registry-fetch-interval-seconds: 5
+  instance:
+    hostname: localhost
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
+
+jwt:
+  secret: ${JWT_SECRET:recruitflow-ai-dev-only-secret-change-me-before-any-real-deployment}
+  expiration-minutes: 60
+
+management:
+  tracing:
+    enabled: false
+  health:
+    kafka:
+      enabled: false
+    redis:
+      enabled: false
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,info

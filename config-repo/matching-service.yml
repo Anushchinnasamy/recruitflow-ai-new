@@ -1,0 +1,109 @@
+server:
+  port: 9083
+
+spring:
+  application:
+    name: matching-service
+  profiles:
+    default: local
+  cloud:
+    config:
+      # Local mode is self-contained (this file); config-server still runs on
+      # 9888 serving config-repo/, but services don't block startup fetching it.
+      # Infra profile re-enables the import.
+      enabled: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    listener:
+      auto-startup: false
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: matching-service
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      auto-offset-reset: earliest
+      properties:
+        spring.json.trusted.packages: com.recruitflow.common.events
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:55432/recruitflow_local?sslmode=disable}
+    username: ${DB_USERNAME:recruitflow}
+    password: ${DB_PASSWORD:recruitflow}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      max-lifetime: 300000
+      keepalive-time: 30000
+      validation-timeout: 3000
+      connection-timeout: 10000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+  flyway:
+    enabled: false
+
+ai-service:
+  base-url: http://localhost:9081
+  connect-timeout-ms: 5000
+  read-timeout-ms: 60000
+candidate-service:
+  base-url: http://localhost:9082
+matching:
+  search:
+    default-top-k: 10
+  enrichment:
+    timeout-minutes: 2
+    timeout-check-interval-ms: 30000
+  feedback:
+    max-rescore-candidates: 10
+
+# Local no-infra defaults: designed for Kafka/Redis, implemented locally with a
+# DB outbox + in-process async handlers and in-memory/Caffeine cache + rate
+# limiting. The live/local runtime does not use Kafka or Redis. Optional
+# `infra` profile (SPRING_PROFILES_ACTIVE=infra) switches those seams on.
+recruitflow:
+  events:
+    mode: local
+    poll-delay-ms: 1000
+  cache:
+    mode: local
+  discovery:
+    mode: local
+  vector:
+    mode: local
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:9761/eureka/
+    registry-fetch-interval-seconds: 5
+  instance:
+    hostname: localhost
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
+
+jwt:
+  secret: ${JWT_SECRET:recruitflow-ai-dev-only-secret-change-me-before-any-real-deployment}
+  expiration-minutes: 60
+
+management:
+  tracing:
+    enabled: false
+  health:
+    kafka:
+      enabled: false
+    redis:
+      enabled: false
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,info

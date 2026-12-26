@@ -1,0 +1,3 @@
+com.recruitflow.common.config.CommonAutoConfiguration
+com.recruitflow.common.config.ServletSupportAutoConfiguration
+com.recruitflow.common.config.OutboxAutoConfiguration

@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --base: 245 247 251; --base-deep: 255 255 255; --base-elevated: 255 255 255; --base-raised: 238 242 247;
+    --border: 226 232 240; --border-subtle: 237 241 246; --border-strong: 203 213 225;
+    --ink: 15 23 42; --ink-secondary: 51 65 85; --ink-tertiary: 71 85 105; --ink-faint: 100 116 139;
+    --accent-50: 238 242 255; --accent-100: 224 231 255; --accent-200: 199 210 254;
+    --success: 67 56 202; --success-bg: 238 242 255; --success-border: 199 210 254;
+    --danger: 190 18 60; --danger-bg: 255 228 230; --danger-border: 254 205 211;
+    --warn: 51 65 85; --warn-bg: 241 245 249; --warn-border: 203 213 225;
+  }
+  .dark {
+    --base: 8 11 24; --base-deep: 13 18 38; --base-elevated: 17 24 45; --base-raised: 30 38 64;
+    --border: 39 48 77; --border-subtle: 30 38 64; --border-strong: 71 85 105;
+    --ink: 248 250 252; --ink-secondary: 203 213 225; --ink-tertiary: 165 180 205; --ink-faint: 148 163 184;
+    --accent-50: 30 27 75; --accent-100: 42 38 96; --accent-200: 67 56 202;
+    --success: 165 180 252; --success-bg: 30 27 75; --success-border: 67 56 202;
+    --danger: 253 164 175; --danger-bg: 76 18 36; --danger-border: 136 19 55;
+    --warn: 203 213 225; --warn-bg: 30 41 59; --warn-border: 71 85 105;
+  }
+  * { @apply border-border; }
+  html { color-scheme: light; scroll-behavior: smooth; }
+  html.dark { color-scheme: dark; }
+  body {
+    @apply bg-base font-sans text-ink antialiased;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  h1, h2, h3, h4 { @apply font-display text-ink; letter-spacing: -0.025em; }
+  ::selection { background: #c7d2fe; color: #1e1b4b; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--border-strong)); border-radius: 999px; border: 2px solid rgb(var(--base)); }
+  ::-webkit-scrollbar-thumb:hover { background: #818cf8; }
+  :focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; border-radius: 6px; }
+  /* Indigo text shades stay readable on dark surfaces */
+  .dark .text-accent-400, .dark .text-accent-500, .dark .text-accent-600,
+  .dark .text-accent-700, .dark .text-accent-800 { color: #a5b4fc; }
+  .dark .hover\:text-accent-400:hover, .dark .hover\:text-accent-600:hover,
+  .dark .hover\:text-accent-700:hover { color: #c7d2fe; }
+  .dark input, .dark textarea, .dark select { color-scheme: dark; }
+}
+
+@layer utilities {
+  .skeleton {
+    background: linear-gradient(90deg, rgb(var(--base-raised)) 0px, rgb(var(--base-elevated)) 40px, rgb(var(--base-raised)) 80px);
+    background-size: 700px 100%;
+    @apply animate-shimmer;
+  }
+  .text-balance { text-wrap: balance; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  /* Pipeline board: thin, always-visible horizontal scrollbar so every
+     stage is discoverable; columns snap on swipe/scroll. */
+  .pipeline-scroll { scrollbar-width: thin; scrollbar-color: rgb(var(--border-strong)) transparent; -webkit-overflow-scrolling: touch; }
+  .pipeline-scroll::-webkit-scrollbar { height: 8px; }
+  .pipeline-scroll::-webkit-scrollbar-track { background: transparent; }
+  .pipeline-scroll::-webkit-scrollbar-thumb { background: rgb(var(--border-strong)); border-radius: 999px; }
+  .app-bg {
+    background:
+      radial-gradient(900px 520px at 88% -12%, rgba(99,102,241,0.13), transparent 62%),
+      radial-gradient(760px 500px at -12% 108%, rgba(99,102,241,0.08), transparent 62%),
+      linear-gradient(180deg, rgb(var(--base-elevated)) 0%, rgb(var(--base)) 52%, rgb(var(--base)) 100%);
+  }
+  .dark .app-bg {
+    background:
+      radial-gradient(900px 520px at 88% -12%, rgba(99,102,241,0.22), transparent 62%),
+      radial-gradient(760px 500px at -12% 108%, rgba(79,70,229,0.14), transparent 62%),
+      linear-gradient(180deg, #0d1226 0%, #080b18 52%, #0a0f22 100%);
+  }
+  .glass {
+    background: rgb(var(--base-elevated) / 0.92);
+    backdrop-filter: blur(18px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer utilities {
+  .candidate-card {
+    @apply rounded-[1.5rem] border border-border bg-base-elevated shadow-soft transition duration-300 hover:-translate-y-0.5 hover:border-accent-200 hover:shadow-[0_24px_55px_-30px_rgba(79,70,229,0.45)];
+  }
+  /* Single modern toast stack (Sonner custom toasts) */
+  [data-sonner-toaster] { --width: min(24rem, calc(100vw - 2rem)); }
+  [data-sonner-toast].recruitflow-toast {
+    width: var(--width);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  .rf-toast-progress { animation: toast-progress 10s linear forwards; }
+  @keyframes toast-progress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+}

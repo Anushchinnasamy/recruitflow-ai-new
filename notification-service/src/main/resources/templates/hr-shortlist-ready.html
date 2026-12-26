@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shortlist ready for review</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #1f2933; line-height: 1.5;">
+  <p>Hi <span th:text="${recipientName}">there</span>,</p>
+
+  <p>
+    Ranking is complete for <strong th:text="${jobTitle}">Job Title</strong> —
+    the shortlist is ready for your review.
+  </p>
+
+  <p>
+    Job ID: <code th:text="${jobId}">00000000-0000-0000-0000-000000000000</code> —
+    review the ranked matches and act on them (approve, reject, or request more
+    information) from the Workflow Service API.
+  </p>
+
+  <p>— RecruitFlow AI</p>
+</body>
+</html>

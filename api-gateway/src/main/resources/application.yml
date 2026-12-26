@@ -1,0 +1,139 @@
+server:
+  port: 9080
+
+spring:
+  application:
+    name: api-gateway
+  main:
+    web-application-type: reactive
+  profiles:
+    default: local
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  cloud:
+    config:
+      enabled: false
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns:
+              - "http://localhost:*"
+              - "http://127.0.0.1:*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            allowCredentials: true
+            maxAge: 3600
+      routes:
+        - id: matching-job-subresources
+          uri: http://localhost:9083
+          predicates:
+            - Path=/jobs/*/matches,/jobs/*/exceptions,/jobs/*/awaiting-enrichment
+        - id: workflow-job-audit
+          uri: http://localhost:9086
+          predicates:
+            - Path=/jobs/*/audit
+        - id: workflow-enrichment-approval
+          uri: http://localhost:9086
+          predicates:
+            - Path=/jobs/*/enrichment/approve,/jobs/*/enrichment/decline
+        - id: candidate-job-invitations
+          uri: http://localhost:9082
+          predicates:
+            - Path=/jobs/*/invitations,/jobs/*/invitations/**
+        - id: job-service
+          uri: http://localhost:9084
+          predicates:
+            - Path=/jobs/**
+        - id: workflow-match-decisions
+          uri: http://localhost:9086
+          predicates:
+            - Path=/matches/*/approve,/matches/*/reject,/matches/*/request-info
+        - id: matching-match-lookup
+          uri: http://localhost:9083
+          predicates:
+            - Path=/matches/*
+        - id: matching-search
+          uri: http://localhost:9083
+          predicates:
+            - Path=/search,/backfill
+        - id: matching-pipeline-analytics
+          uri: http://localhost:9083
+          predicates:
+            - Path=/pipeline/**,/analytics
+        - id: careers-public-jobs
+          uri: http://localhost:9084
+          predicates:
+            - Path=/careers/**
+        - id: candidate-portal
+          uri: http://localhost:9082
+          predicates:
+            - Path=/candidate/**,/applications/**
+        - id: candidate-service
+          uri: http://localhost:9082
+          predicates:
+            - Path=/candidates/**
+        - id: workflow-auth-users
+          uri: http://localhost:9086
+          predicates:
+            - Path=/auth/**,/users/**
+        - id: notification-service
+          uri: http://localhost:9087
+          predicates:
+            - Path=/notifications/**
+
+# Local no-infra defaults: designed for Kafka/Redis, implemented locally with a
+# DB outbox + in-process async handlers and in-memory/Caffeine cache + rate
+# limiting. The live/local runtime does not use Kafka or Redis. Optional
+# `infra` profile (SPRING_PROFILES_ACTIVE=infra) switches those seams on.
+recruitflow:
+  events:
+    mode: local
+    poll-delay-ms: 1000
+  cache:
+    mode: local
+  discovery:
+    mode: local
+  vector:
+    mode: local
+  rate-limit:
+    replenish-per-second: 20
+    burst-capacity: 40
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:9761/eureka/
+    registry-fetch-interval-seconds: 5
+  instance:
+    hostname: localhost
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
+
+jwt:
+  secret: ${JWT_SECRET:recruitflow-ai-dev-only-secret-change-me-before-any-real-deployment}
+  expiration-minutes: 60
+
+management:
+  tracing:
+    enabled: false
+  health:
+    kafka:
+      enabled: false
+    redis:
+      enabled: false
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,info

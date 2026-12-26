@@ -1,0 +1,43 @@
+# Local no-infra defaults: designed for Kafka/Redis, implemented locally with a
+# DB outbox + in-process async handlers and in-memory/Caffeine cache + rate
+# limiting. The live/local runtime does not use Kafka or Redis. Optional
+# `infra` profile (SPRING_PROFILES_ACTIVE=infra) switches those seams on.
+recruitflow:
+  events:
+    mode: local
+    poll-delay-ms: 1000
+  cache:
+    mode: local
+  discovery:
+    mode: local
+  vector:
+    mode: local
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:9761/eureka/
+    registry-fetch-interval-seconds: 5
+  instance:
+    hostname: localhost
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
+
+jwt:
+  secret: ${JWT_SECRET:recruitflow-ai-dev-only-secret-change-me-before-any-real-deployment}
+  expiration-minutes: 60
+
+management:
+  tracing:
+    enabled: false
+  health:
+    kafka:
+      enabled: false
+    redis:
+      enabled: false
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,info
